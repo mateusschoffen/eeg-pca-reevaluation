@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 OUT = Path("jbcs")
+OUT.mkdir(exist_ok=True)
 BLUE, GREY = "#1f5fbf", "#9a9a9a"
 plt.rcParams.update({"font.size": 8, "font.family": "DejaVu Sans", "axes.spines.top": False,
                      "axes.spines.right": False, "pdf.fonttype": 42})

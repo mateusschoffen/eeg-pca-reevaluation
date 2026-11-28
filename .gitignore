@@ -1,0 +1,6 @@
+# The dataset is distributed by Kaggle; download it there (see README).
+data/
+*.log
+__pycache__/
+jbcs/*.png
+jbcs/

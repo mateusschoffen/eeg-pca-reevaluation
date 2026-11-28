@@ -1,0 +1,13 @@
+{
+  "data": "real",
+  "windows": 1862,
+  "subjects": 30,
+  "class_counts": {
+    "math": 933,
+    "relax": 929
+  },
+  "majority_share": 0.5010741138560687,
+  "subjects_missing_a_class": 0,
+  "signal_quality_zero_share": 1.0,
+  "quality_max_filter": 0
+}

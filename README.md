@@ -5,7 +5,7 @@ Code for the article derived from the MSc dissertation "Aprendizado de máquina 
 ## Run
 
 1. Download `eeg-data.csv` from https://www.kaggle.com/datasets/berkeley-biosense/synchronized-brainwave-dataset (Kaggle login required).
-2. Install: `python -m pip install numpy pandas scipy scikit-learn`
+2. Install: `python -m pip install -r requirements.txt`
 3. Main analysis: `python run_experiments.py --data eeg-data.csv --out results`
 4. Sensitivity analysis (good contact only): `python run_experiments.py --data eeg-data.csv --out results_q0 --quality-max 0`
 5. Figures for the manuscript: `python make_figures.py` (writes `jbcs/fig*.pdf`)
@@ -17,8 +17,8 @@ Code for the article derived from the MSc dissertation "Aprendizado de máquina 
 | File | Fills in the article |
 | --- | --- |
 | `dataset_summary.json`, `windows_per_subject.csv` | Section 3.1, Table 2 |
-| `summary.csv` | Tables 3 and 4 (mean and SD per protocol, representation, PCA, classifier) |
-| `per_split.csv` | Every split's metrics (supplementary material) |
+| `summary.csv` | Table 3 and Figure 2 (mean and SD per protocol, representation, PCA, classifier) |
+| `per_split.csv` | Every split's metrics; Figure 3 |
 | `pca_variance.csv` | Explained variance paragraph |
 | `wilcoxon_pca_vs_none_loso.csv` | Paired tests, Holm-corrected |
 | `permutation_best_loso.json` | Best LOSO configuration and permutation p-value |

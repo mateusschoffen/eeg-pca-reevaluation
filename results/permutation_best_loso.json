@@ -1,0 +1,9 @@
+{
+  "data": "real",
+  "representation": "welch",
+  "pca": "pca5",
+  "classifier": "SVM (RBF)",
+  "balanced_accuracy": 0.6074895744773156,
+  "p_value": 0.004975124378109453,
+  "n_permutations": 200
+}

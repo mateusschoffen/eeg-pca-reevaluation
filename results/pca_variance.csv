@@ -1,0 +1,8 @@
+data,representation,components,cumulative_variance
+real,raw,5,0.4370347761644251
+real,raw,30,0.9037651348421155
+real,raw,65,0.95
+real,welch,5,0.9805875943215087
+real,welch,5,0.95
+real,device,5,0.9066242034346025
+real,device,7,0.95

@@ -1,0 +1,18 @@
+# Weekly, grouped. requirements.txt pins the versions the published results were produced with:
+# review a bump before merging it, and rerun the analysis if it touches numpy, scipy or scikit-learn.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

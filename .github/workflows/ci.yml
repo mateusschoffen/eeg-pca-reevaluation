@@ -1,0 +1,38 @@
+name: CI
+
+# Checks that the pinned requirements install and that the whole pipeline runs end to end.
+# It uses --synthetic data (no Kaggle download), so it never reproduces or changes the published results.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m compileall -q run_experiments.py make_figures.py
+      - name: Synthetic pipeline run
+        run: python run_experiments.py --synthetic 300 --holdout-reps 2 --permutations 5 --out "$RUNNER_TEMP/smoke"
+      - name: Outputs exist and are labelled SYNTHETIC
+        run: |
+          cd "$RUNNER_TEMP/smoke"
+          for f in dataset_summary.json summary.csv per_split.csv pca_variance.csv wilcoxon_pca_vs_none_loso.csv permutation_best_loso.json windows_per_subject.csv; do
+            test -s "$f" || { echo "::error::missing $f"; exit 1; }
+          done
+          grep -q SYNTHETIC summary.csv || { echo "::error::summary.csv is not labelled SYNTHETIC"; exit 1; }

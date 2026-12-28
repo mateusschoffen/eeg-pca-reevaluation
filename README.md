@@ -27,4 +27,14 @@ The full run takes from tens of minutes to a few hours, depending on the machine
 
 ## Results in this repository
 
-`results/` (all windows) and `results_q0/` (signal quality 0 only) were produced with the pinned versions in `requirements.txt` on the full Kaggle file (1,870 math/relax windows from 30 participants).
+`results/` (all windows) and `results_q0/` (signal quality 0 only) were produced on the full Kaggle file (1,870 math/relax windows from 30 participants) with these versions:
+
+| Package | Version |
+| --- | --- |
+| numpy | 2.5.5 |
+| pandas | 3.1.1 |
+| scipy | 1.18.1 |
+| scikit-learn | 1.9.1 |
+| matplotlib | 3.11.2 |
+
+`requirements.txt` was later updated to pandas 3.1.2 and scikit-learn 1.10.0. The results were not regenerated with those versions, so small differences are possible when you re-run.

@@ -1,0 +1,19 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ \"$CLAUDE_CODE_REMOTE\" = \"true\" ]; then git -C \"$CLAUDE_PROJECT_DIR\" config user.name \"Mateus Schoffen\"; git -C \"$CLAUDE_PROJECT_DIR\" config user.email \"53481829+mateusschoffen@users.noreply.github.com\"; fi; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}
